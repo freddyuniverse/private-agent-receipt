@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Private Agent Receipt</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero card">
+        <p class="eyebrow">SYNTHESIS MVP</p>
+        <h1>Private Agent Receipt</h1>
+        <p class="lede">
+          Verifiable proof that an agent completed paid work — without publishing the private task,
+          private output, or full execution trace.
+        </p>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Create receipt commitments</h2>
+          <label>Task</label>
+          <textarea id="taskInput" placeholder="Analyze this acquisition target and produce a private memo."></textarea>
+
+          <label>Result</label>
+          <textarea id="resultInput" placeholder="Confidential memo summary or artifact contents."></textarea>
+
+          <label>Optional proof / artifact reference</label>
+          <textarea id="proofInput" placeholder="Encrypted IPFS CID, signed file digest, or other artifact."></textarea>
+
+          <button id="hashButton">Hash locally</button>
+
+          <div class="output">
+            <p><strong>taskHash</strong></p>
+            <code id="taskHash">—</code>
+            <p><strong>resultHash</strong></p>
+            <code id="resultHash">—</code>
+            <p><strong>proofHash</strong></p>
+            <code id="proofHash">—</code>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Receipt payload preview</h2>
+          <label>Agent address</label>
+          <input id="agentAddress" placeholder="0xAgent..." />
+
+          <label>Payer address</label>
+          <input id="payerAddress" placeholder="0xPayer..." />
+
+          <label>Amount</label>
+          <input id="amountInput" placeholder="1000000" />
+
+          <label>Token address</label>
+          <input id="tokenAddress" placeholder="0xToken or 0x000... for native" />
+
+          <label>Metadata URI</label>
+          <input id="metadataUri" placeholder="ipfs://... or https://..." />
+
+          <label class="checkbox-row">
+            <input id="successToggle" type="checkbox" checked />
+            <span>Task completed successfully</span>
+          </label>
+
+          <button id="buildPayloadButton">Build JSON payload</button>
+          <pre id="payloadPreview">No payload yet.</pre>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Reveal + verify</h2>
+          <label>Committed hash</label>
+          <input id="verifyHash" placeholder="0x..." />
+
+          <label>Revealed content</label>
+          <textarea id="verifyContent" placeholder="Paste the revealed task/result/proof here."></textarea>
+
+          <button id="verifyButton">Verify match</button>
+          <div id="verifyResult" class="verify-result neutral">Awaiting verification.</div>
+        </div>
+
+        <div class="card">
+          <h2>How the demo works</h2>
+          <ol>
+            <li>Hash task, result, and optional proof locally in the browser.</li>
+            <li>Prepare a payload for the Solidity contract.</li>
+            <li>Issue an onchain receipt using the hashed commitments.</li>
+            <li>Reveal later only when needed and verify the commitment matches.</li>
+          </ol>
+          <p class="small">
+            This MVP keeps the actual private content offchain while making the proof of work and settlement legible.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
